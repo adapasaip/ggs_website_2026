@@ -1,0 +1,25 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer circular ring - Pink/Red -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="#ec4899" stroke-width="3" opacity="0.7"/>
+  
+  <!-- Inner circles - Creating the circular effect -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#ec4899" stroke-width="2" opacity="0.5"/>
+  <circle cx="100" cy="100" r="75" fill="none" stroke="#ec4899" stroke-width="1.5" opacity="0.3"/>
+  
+  <!-- Rotating elements - Pink petals -->
+  <circle cx="100" cy="25" r="8" fill="#ec4899" opacity="0.8"/>
+  <circle cx="165" cy="60" r="7" fill="#ec4899" opacity="0.7"/>
+  <circle cx="175" cy="135" r="6" fill="#ec4899" opacity="0.6"/>
+  <circle cx="100" cy="175" r="8" fill="#ec4899" opacity="0.8"/>
+  <circle cx="35" cy="140" r="7" fill="#ec4899" opacity="0.7"/>
+  <circle cx="25" cy="65" r="6" fill="#ec4899" opacity="0.6"/>
+  
+  <!-- Center circle - Green -->
+  <circle cx="100" cy="100" r="50" fill="#22c55e" opacity="0.95"/>
+  
+  <!-- Inner text background -->
+  <circle cx="100" cy="100" r="45" fill="white" opacity="0.1"/>
+  
+  <!-- Letter G - White -->
+  <text x="100" y="115" font-size="60" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial, sans-serif">G</text>
+</svg>

@@ -1,0 +1,114 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Home, ChevronRight, ArrowRight } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
+import ConsultingBannerBackground from '../components/ConsultingBannerBackground';
+
+const IndustryDetailTemplate = ({ 
+  title, 
+  description, 
+  sections = [],
+  breadcrumbLabel,
+  breadcrumbParent = 'Consulting Services'
+}) => {
+  return (
+    <div className="min-h-screen pt-16 bg-white">
+      <Helmet>
+        <title>{title} - Gagellan Global Solutions</title>
+        <meta name="description" content={description} />
+      </Helmet>
+
+      {/* Breadcrumb */}
+      <div className="bg-white border-b border-cyan-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex items-center gap-2 text-sm flex-wrap">
+            <Link to="/" className="flex items-center gap-1 text-cyan-600 hover:text-cyan-700 transition-colors">
+              <Home size={16} />
+              <span>Home</span>
+            </Link>
+            <ChevronRight size={16} className="text-cyan-400" />
+            <Link to="/consulting-services" className="text-cyan-600 hover:text-cyan-700 transition-colors">
+              {breadcrumbParent}
+            </Link>
+            <ChevronRight size={16} className="text-cyan-400" />
+            <span className="text-cyan-700 font-medium">{breadcrumbLabel}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-cyan-600 via-cyan-700 to-cyan-800 text-white py-12 md:py-16 lg:py-20 relative overflow-hidden">
+        <ConsultingBannerBackground />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 font-heading text-white">{title}</h1>
+          <p className="text-sm sm:text-base md:text-lg text-white/90 max-w-3xl">
+            {description}
+          </p>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          {sections.map((section, idx) => (
+            <div key={idx} className="mb-16">
+              <h2 className="text-4xl font-heading font-bold text-cyan-900 mb-8">{section.title}</h2>
+              {section.intro && (
+                <p className="text-lg text-gray-700 leading-relaxed mb-8">
+                  {section.intro}
+                </p>
+              )}
+              {section.items && section.items.length > 0 && (
+                <div className="space-y-6">
+                  {section.items.map((item, itemIdx) => (
+                    <div key={itemIdx} className="bg-white rounded-lg p-6 border border-cyan-200 hover:border-cyan-400 transition-colors">
+                      {item.title ? (
+                        <>
+                          <h3 className="text-xl font-bold text-cyan-900 mb-3">{item.title}</h3>
+                          <p className="text-gray-700">{item.description}</p>
+                        </>
+                      ) : (
+                        <div className="flex items-start gap-4">
+                          <div className="w-6 h-6 rounded-full bg-cyan-600 flex items-center justify-center flex-shrink-0 mt-1">
+                            <span className="text-white text-sm font-bold">✓</span>
+                          </div>
+                          <p className="text-gray-800 font-semibold">{item.text}</p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-cyan-600 to-cyan-700">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-heading font-bold text-white mb-6">Ready to Get Started?</h2>
+          <p className="text-xl text-white/90 mb-8">
+            Connect with our experts to discuss how we can help your organization succeed
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 bg-white text-cyan-600 px-8 py-4 rounded-lg font-bold hover:bg-cyan-50 transition-all group"
+            >
+              Schedule Consultation <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link
+              to="/consulting/by-industry"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-8 py-4 rounded-lg font-bold hover:bg-white/10 transition-all"
+            >
+              Back to Industries
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default IndustryDetailTemplate;

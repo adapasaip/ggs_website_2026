@@ -1,0 +1,560 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Remove Tailwind's focus ring */
+.focus\:ring-0:focus,
+.focus-visible\:ring-0:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Remove active state borders */
+:active {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: #0f2132;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  color: #ffffff;
+  background-color: #0f2132;
+}
+
+:root {
+  --primary: #1a3a52;
+  --primary-dark: #081422;
+  --primary-light: #4661b3;
+  --secondary: #00d4aa;
+  --secondary-dark: #007c6a;
+  --accent: #f4a261;
+  --accent-dark: #d65a28;
+  --success: #00d4aa;
+  --warning: #f4a261;
+  --error: #c53817;
+  --info: #1a3a52;
+  --dark: #0f2132;
+  --light: #f0f5f9;
+  --bg-light: #f9fafb;
+  --border-light: #e5e7eb;
+}
+
+/* Smooth Transitions */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-colors {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.transition-transform {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Modern Button Styles - Professional */
+.btn-primary {
+  @apply px-7 py-3 bg-primary-600 text-white font-semibold rounded-lg shadow-lg hover:bg-primary-700 hover:shadow-xl hover:scale-105 transition-all duration-300 border-2 border-transparent;
+}
+
+.btn-secondary {
+  @apply px-7 py-3 bg-secondary-500 text-white font-semibold rounded-lg hover:bg-secondary-600 hover:shadow-xl hover:scale-105 transition-all duration-300 shadow-lg;
+}
+
+.btn-accent {
+  @apply px-7 py-3 bg-accent-500 text-white font-semibold rounded-lg hover:bg-accent-600 hover:shadow-xl hover:scale-105 transition-all duration-300 shadow-lg;
+}
+
+.btn-outline {
+  @apply px-7 py-3 border-2 border-primary-600 text-primary-600 font-semibold rounded-lg hover:bg-primary-50 hover:border-primary-700 transition-all duration-300;
+}
+
+.btn-outline-secondary {
+  @apply px-7 py-3 border-2 border-secondary-500 text-secondary-600 font-semibold rounded-lg hover:bg-secondary-50 transition-all duration-300;
+}
+
+.btn-ghost {
+  @apply px-7 py-3 text-primary-600 font-semibold hover:bg-primary-50 rounded-lg transition-all duration-300;
+}
+
+/* Modern Card Styles */
+.card-modern {
+  @apply bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-primary-100 hover:-translate-y-2;
+}
+
+.card-gradient {
+  @apply bg-gradient-to-br from-primary-600 to-primary-700 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-primary-500 text-white;
+}
+
+.card-secondary {
+  @apply bg-gradient-to-br from-secondary-500 to-secondary-600 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-secondary-400 text-white;
+}
+
+.card-accent {
+  @apply bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-accent-400 text-white;
+}
+
+/* Professional Section Styling */
+.section-enhanced {
+  @apply py-24 md:py-32 bg-white transition-colors duration-300 relative overflow-hidden;
+}
+
+.section-light {
+  @apply py-24 md:py-32 bg-primary-50 transition-colors duration-300 relative overflow-hidden;
+}
+
+.section-dark {
+  @apply py-24 md:py-32 bg-primary-900 text-white transition-colors duration-300 relative overflow-hidden;
+}
+
+/* Professional Typography Enhancements */
+.heading-section {
+  @apply text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-900 mb-4 leading-tight;
+}
+
+.subheading-section {
+  @apply text-lg md:text-xl text-primary-600 font-medium;
+}
+
+.divider-primary {
+  @apply h-1 w-20 bg-gradient-to-r from-primary-600 to-secondary-500;
+}
+
+.divider-accent {
+  @apply h-1 w-20 bg-gradient-to-r from-accent-500 to-accent-600;
+}
+
+/* Professional Card Enhancements */
+.card-professional {
+  @apply bg-white rounded-lg shadow-md hover:shadow-lg transition-all border border-primary-100 p-8 hover:-translate-y-1;
+}
+
+.card-premium {
+  @apply bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all border-2 border-primary-100 p-8 hover:-translate-y-2;
+}
+
+/* Badge Styles */
+.badge-primary {
+  @apply inline-block px-4 py-1.5 bg-primary-100 text-primary-700 rounded-full text-xs font-semibold;
+}
+
+.badge-secondary {
+  @apply inline-block px-4 py-1.5 bg-secondary-100 text-secondary-700 rounded-full text-xs font-semibold;
+}
+
+.badge-accent {
+  @apply inline-block px-4 py-1.5 bg-accent-100 text-accent-700 rounded-full text-xs font-semibold;
+}
+
+/* Input Styles */
+.input-modern {
+  @apply w-full px-4 py-3 bg-primary-50 border-2 border-primary-200 rounded-lg focus:border-primary-600 focus:bg-white focus:outline-none transition-all duration-300 text-primary-900 placeholder-primary-400;
+}
+
+.textarea-modern {
+  @apply w-full px-4 py-3 bg-primary-50 border-2 border-primary-200 rounded-lg focus:border-primary-600 focus:bg-white focus:outline-none transition-all duration-300 text-primary-900 placeholder-primary-400 resize-none;
+}
+
+.card-professional:hover {
+  @apply border-blue-300;
+}
+
+/* Section Spacing */
+.section-padding {
+  @apply py-16 md:py-24 px-4 md:px-6 lg:px-8;
+}
+
+.section-padding-sm {
+  @apply py-12 md:py-16 px-4 md:px-6 lg:px-8;
+}
+
+/* Typography */
+.heading-1 {
+  @apply text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black dark:text-white;
+}
+
+.heading-2 {
+  @apply text-3xl md:text-4xl font-heading font-bold text-black dark:text-white;
+}
+
+.heading-3 {
+  @apply text-2xl md:text-3xl font-heading font-bold text-black dark:text-white;
+}
+
+.heading-4 {
+  @apply text-xl md:text-2xl font-heading font-semibold text-black dark:text-white;
+}
+
+.text-muted {
+  @apply text-slate-600 dark:text-slate-400;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(to right, #f0f0f0 8%, #f8f8f8 18%, #f0f0f0 33%);
+  background-size: 800px 104px;
+}
+
+/* Modern Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+  border: 3px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Focus Styles */
+:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button:focus,
+a:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection Color */
+::selection {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #0077cc 0%, #003d7a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Modern Badge */
+.badge-modern {
+  @apply inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-300 rounded-full text-blue-700 font-bold text-sm;
+}
+
+/* Link Hover Effect */
+a.link-hover {
+  @apply transition-colors duration-300 hover:text-blue-600;
+}
+
+/* Professional Container */
+.container-max {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Grid System */
+.grid-responsive {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.grid-responsive-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-8;
+}
+
+/* Divider */
+.divider {
+  @apply h-1 bg-gradient-to-r from-blue-600 from-blue-500 rounded-full;
+}
+
+.divider-light {
+  @apply border-t border-slate-200 dark:border-slate-700;
+}
+
+/* Backdrop Blur */
+.glass-effect {
+  @apply backdrop-blur-xl bg-white/80 dark:bg-slate-900/80;
+}
+
+/* Professional Input */
+.input-modern {
+  @apply w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-600 focus:outline-none transition-colors duration-300;
+}
+
+/* Loading Spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Modern Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 212, 170, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 212, 170, 0.8);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.hover-scale {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(0, 212, 170, 0.6);
+}
+
+/* Animation utilities */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+/* Modern glass effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Modern gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #1a3a52, #00d4aa, #f4a261);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  animation: slide-up 0.5s ease-out;
+}
+
+.page-exit {
+  animation: fade-in 0.3s ease-out reverse;
+}
+/* STANDARDIZED TYPOGRAPHY SYSTEM */
+/* This ensures consistent text sizing across all pages */
+
+/* Page Title / Hero Main Heading (H1 equivalent) */
+.text-hero-title {
+  @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight;
+}
+
+/* Section Heading (H2 equivalent) */
+.text-section-heading {
+  @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold leading-tight;
+}
+
+/* Subsection Heading (H3 equivalent) */
+.text-subsection-heading {
+  @apply text-2xl sm:text-3xl md:text-4xl font-heading font-bold leading-snug;
+}
+
+/* Small Section Heading (H4 equivalent) */
+.text-card-heading {
+  @apply text-xl sm:text-2xl md:text-2xl font-heading font-semibold leading-snug;
+}
+
+/* Label / Tertiary Heading (H5 equivalent) */
+.text-label-heading {
+  @apply text-lg sm:text-xl font-heading font-semibold leading-snug;
+}
+
+/* Subtext / Label (H6 equivalent) */
+.text-micro-heading {
+  @apply text-base sm:text-lg font-heading font-semibold;
+}
+
+/* Hero Subtitle - Larger body text for hero sections */
+.text-hero-subtitle {
+  @apply text-lg sm:text-xl md:text-2xl text-black/80 leading-relaxed;
+}
+
+/* Body Text - Standard paragraph text */
+.text-body {
+  @apply text-base sm:text-base md:text-lg text-black/70 leading-relaxed;
+}
+
+/* Body Text Small - Slightly smaller paragraph text */
+.text-body-sm {
+  @apply text-sm sm:text-base text-black/70 leading-relaxed;
+}
+
+/* Accent Text - For highlighted/emphasized text */
+.text-accent-text {
+  @apply text-base sm:text-lg font-semibold text-black/80;
+}
+
+/* Caption / Small Text */
+.text-caption {
+  @apply text-sm text-black/60 leading-relaxed;
+}
+
+/* Tiny / Label Text */
+.text-tiny {
+  @apply text-xs text-black/50 font-medium;
+}
+
+/* Button Text - Standardized button text */
+.text-button {
+  @apply text-sm sm:text-base font-semibold;
+}
+
+/* Card Description - For card body text */
+.text-card-description {
+  @apply text-sm sm:text-base text-black/70 leading-relaxed;
+}
+
+/* Feature/Benefit Title */
+.text-feature-title {
+  @apply text-lg sm:text-xl font-semibold text-black;
+}
+
+/* Feature/Benefit Description */
+.text-feature-description {
+  @apply text-sm sm:text-base text-black/70 leading-relaxed;
+}

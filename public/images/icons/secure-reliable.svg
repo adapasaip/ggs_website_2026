@@ -1,0 +1,13 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Security/Shield Icon -->
+  <g fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shield outline -->
+    <path d="M256 80 L80 180 L80 300 C80 420 256 480 256 480 C256 480 432 420 432 300 L432 180 L256 80 Z"/>
+    <!-- Lock inside -->
+    <rect x="210" y="260" width="92" height="80" rx="8"/>
+    <!-- Lock shackle -->
+    <path d="M226 260 Q226 220 256 220 Q286 220 286 260"/>
+    <!-- Keyhole -->
+    <circle cx="256" cy="290" r="8"/>
+  </g>
+</svg>

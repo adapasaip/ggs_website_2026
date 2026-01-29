@@ -1,0 +1,18 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- 24/7 Support Icon -->
+  <g fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- First chat bubble -->
+    <path d="M80 180 L140 140 L200 160 L200 240 Q180 260 140 260 L100 300 L120 260 Q80 240 80 180 Z"/>
+    <!-- Second chat bubble -->
+    <path d="M240 80 L360 80 Q400 80 400 120 L400 220 Q400 260 360 260 L280 260 L320 300 L300 260 Q240 240 240 220 L240 120 Q240 80 280 80 Z"/>
+    <!-- Dots in bubble -->
+    <circle cx="280" cy="160" r="6"/>
+    <circle cx="310" cy="160" r="6"/>
+    <circle cx="340" cy="160" r="6"/>
+    <!-- Two people at bottom -->
+    <circle cx="120" cy="380" r="35"/>
+    <path d="M85 420 L155 420 Q155 460 120 460 Q85 460 85 420 Z"/>
+    <circle cx="260" cy="380" r="35"/>
+    <path d="M225 420 L295 420 Q295 460 260 460 Q225 460 225 420 Z"/>
+  </g>
+</svg>

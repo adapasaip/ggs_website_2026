@@ -1,0 +1,18 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Rocket Icon -->
+  <g fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rocket body -->
+    <path d="M320 136c0-40-40-80-80-80s-80 40-80 80"/>
+    <!-- Rocket nose -->
+    <path d="M240 56 L220 100 L260 100 Z"/>
+    <!-- Rocket circle window -->
+    <circle cx="240" cy="120" r="15"/>
+    <!-- Left fin -->
+    <path d="M200 200 L160 240"/>
+    <!-- Right fin -->
+    <path d="M280 200 L320 240"/>
+    <!-- Flame/thrust -->
+    <path d="M220 240 Q240 280 260 240"/>
+    <path d="M230 240 Q240 270 250 240"/>
+  </g>
+</svg>
