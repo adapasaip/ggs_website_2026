@@ -90,6 +90,7 @@ const CareersPage = () => {
         title="Careers at Gagellan"
         subtitle="Build your future with us and grow your career alongside talented professionals in a flexible, innovative environment."
         bannerImage={careersBannerImg}
+        
       />
       {/* Career Pillars Section */}
       <section className="py-20 bg-gradient-to-br from-white via-cyan-50/30 to-white">

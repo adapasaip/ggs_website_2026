@@ -17,7 +17,7 @@ const ConsultingBannerBackground = () => {
       try {
         await loadAll(tsParticles);
 
-        // Initialize particles in the container
+        // ConsultingBannerBackgroundInitialize particles in the container
         if (containerRef.current && containerRef.current.id) {
           // Ensure container has proper dimensions
           const container = containerRef.current;
