@@ -446,7 +446,7 @@ const HomePageModern = () => {
               <FloatingElement delay={0} distance={30}>
                 <div className="absolute top-8 left-0 backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 sm:p-8 w-64 sm:w-80 text-white shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105">
                   <div className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">
-                    We Make <b>IT</b> Work for You
+                    We Make <i>IT</i> Work for You
                   </div>
                   <p className="text-cyan-100 text-xs sm:text-sm leading-relaxed">
                     Our customized IT solutions & delivery model help expedite

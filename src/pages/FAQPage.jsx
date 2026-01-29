@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Home, ChevronRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
-import ConsultingBannerBackground from '../components/ConsultingBannerBackground';
 import implementationGif from '../assets/implementation.gif';
 import supportGif from '../assets/helpdesk.gif';
 import solutionGif from '../assets/service-tools.gif';
 import integrationGif from '../assets/digital-collaboration.gif';
+import PageBanner from "../components/PageBanner";
+import contactBannerImg from "../assets/headerbanners/contact no bg.png";
 
 const FAQPage = () => {
   const [openFAQ, setOpenFAQ] = useState(null);
@@ -55,6 +56,7 @@ const FAQPage = () => {
   ];
 
   return (
+    
     <div className="min-h-screen bg-white">
       <Helmet>
         <title>Frequently Asked Questions | Gagellan</title>
@@ -80,17 +82,11 @@ const FAQPage = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-cyan-600 via-cyan-700 to-cyan-800 text-white py-12 sm:py-16 md:py-20 relative overflow-hidden">
-        <ConsultingBannerBackground />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 font-heading text-white leading-tight">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-base sm:text-lg text-white/90 max-w-3xl leading-relaxed">
-            Find answers to common questions about our solutions, setup, support, and integration options. Can't find what you're looking for? Contact our support team.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        title="Frequently Asked Questions"
+        subtitle="Find answers to common questions about our solutions, setup, support, and integration options. Can't find what you're looking for? Contact our support team."
+        bannerImage={contactBannerImg}
+      />
 
       {/* FAQ Section */}
       <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-white via-cyan-50/30 to-white">
