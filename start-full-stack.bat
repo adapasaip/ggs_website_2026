@@ -19,7 +19,7 @@ if "%CONTACT_PASSWORD%"=="" (
 )
 
 echo.
-echo Starting backend server (Port 4000)...
+echo Starting backend server (Port 5000)...
 echo.
 
 REM Start the backend server in a new window

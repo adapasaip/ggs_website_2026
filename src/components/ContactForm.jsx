@@ -41,7 +41,7 @@ const ContactForm = () => {
     try {
       // Send to backend API
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL || 'http://localhost:4000'}/api/contact`,
+        `${process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000'}/api/contact`,
         {
           method: 'POST',
           headers: {

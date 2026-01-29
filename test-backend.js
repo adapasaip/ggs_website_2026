@@ -5,7 +5,7 @@ const testHealth = () => {
   return new Promise((resolve, reject) => {
     const options = {
       hostname: 'localhost',
-      port: 4000,
+      port: 5000,
       path: '/api/health',
       method: 'GET',
     };
@@ -44,7 +44,7 @@ const testContactForm = () => {
 
     const options = {
       hostname: 'localhost',
-      port: 4000,
+      port: 5000,
       path: '/api/contact',
       method: 'POST',
       headers: {

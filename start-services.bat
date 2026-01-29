@@ -9,8 +9,8 @@ echo Gagellan Services Startup
 echo ============================================
 echo.
 
-REM Start backend on port 4000
-echo Starting Backend on port 4000...
+REM Start backend on port 5000
+echo Starting Backend on port 5000...
 start "Backend Server" cmd /k "node server.js"
 
 REM Wait 3 seconds for backend to initialize
@@ -25,7 +25,7 @@ echo ============================================
 echo Services Started!
 echo ============================================
 echo Frontend: http://localhost:3000
-echo Backend:  http://localhost:4000
+echo Backend:  http://localhost:5000
 echo ============================================
 echo.
 pause

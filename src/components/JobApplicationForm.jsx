@@ -17,6 +17,8 @@ const JobApplicationForm = ({ jobTitle = 'Application' }) => {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  console.log("✅ JobApplicationForm rendered");
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -42,9 +44,9 @@ const JobApplicationForm = ({ jobTitle = 'Application' }) => {
       }
     }
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log('handleSubmit fired', formData, file);
     setErrors({});
     setSubmitting(true);
 
@@ -73,10 +75,12 @@ const JobApplicationForm = ({ jobTitle = 'Application' }) => {
       if (file) {
         formDataToSend.append('attachment', file);
       }
+      const BACKEND_URL = 'http://127.0.0.1:5000';
+      console.log('Submitting to:', `${BACKEND_URL}/api/careers`);
 
       // Send to backend API
       const response = await fetch(
-        `${process.env.REACT_APP_BACKEND_URL || 'http://localhost:4000'}/api/careers`,
+        `${'http://127.0.0.1:5000'}/api/careers`,
         {
           method: 'POST',
           body: formDataToSend,
@@ -117,6 +121,7 @@ const JobApplicationForm = ({ jobTitle = 'Application' }) => {
   };
 
   return (
+    
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-cyan-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         {/* Header */}

@@ -6,7 +6,7 @@ const path = require('path');
 console.log('🚀 Starting Gagellan Services...\n');
 
 // Start Backend
-console.log('📡 Starting Backend Server (port 4000)...');
+console.log('📡 Starting Backend Server (port 5000)...');
 const backend = spawn('node', ['server.js'], {
   cwd: path.join(__dirname),
   stdio: 'inherit',
