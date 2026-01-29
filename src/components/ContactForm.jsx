@@ -66,7 +66,7 @@ const ContactForm = () => {
         });
 
         // Reset success message after 5 seconds
-        setTimeout(() => setSubmitted(false), 5000);
+        setTimeout(() => setSubmitted(false), 4000);
       } else {
         setErrors({
           submit: result.message || 'Failed to send message. Please try again.',

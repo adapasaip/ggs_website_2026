@@ -37,9 +37,10 @@ const postData = JSON.stringify({
 });
 
 const options = {
-  hostname: 'localhost',
+  //hostname: 'localhost', 
+  hostname: '127.0.0.1', // test mode
   port: 5000,
-  path: '/api/email/send',
+  path: '/api/contact',
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -47,6 +48,7 @@ const options = {
   }
 };
 
+console.log("Requesting:", `${options.method} http://${options.hostname}:${options.port}${options.path}`);
 const req = http.request(options, (res) => {
   let data = '';
   
@@ -128,9 +130,13 @@ const req = http.request(options, (res) => {
 });
 
 req.on('error', (e) => {
-  console.error(`❌ Contact form request error: ${e.message}`);
-  console.log('\nMake sure the backend server is running: npm run dev');
+  console.error('❌ Contact form request error:', e);
+  console.error('Message:', e?.message);
+  console.error('Code:', e?.code);
+  console.error('Stack:', e?.stack);
+  console.log('\nMake sure the backend server is running and the URL/port is correct.');
 });
+
 
 req.write(postData);
 req.end();

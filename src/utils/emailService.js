@@ -10,7 +10,7 @@ const EMAIL_ENDPOINTS = {
 };
 
 // API endpoint for sending emails (your backend server)
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:4000';
 const SEND_EMAIL_ENDPOINT = '/api/email/send';
 
 /**

@@ -116,7 +116,7 @@ export default function ServiceDetailPage() {
 ```bash
 npm install              # Install dependencies
 npm start               # Start frontend (port 3000) with npm
-node server.js          # In another terminal, start backend (port 4000)
+node server.js          # In another terminal, start backend (port 5000)
 # Or use the convenience script:
 node start-all.js       # Spawns both frontend and backend
 ```

@@ -87,7 +87,7 @@ const sendContactEmail = async () => {
       req.abort();
       console.log('❌ Contact Email Request Timeout\n');
       resolve(false);
-    }, 5000);
+    }, 4000);
   });
 };
 
@@ -143,7 +143,7 @@ const sendJobEmail = async () => {
       req.abort();
       console.log('❌ Job Email Request Timeout\n');
       resolve(false);
-    }, 5000);
+    }, 4000);
   });
 };
 

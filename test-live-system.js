@@ -64,7 +64,7 @@ const testContactForm = () => {
 
     const options = {
       hostname: 'localhost',
-      port: 4000,
+      port: 5000,
       path: '/api/contact',
       method: 'POST',
       headers: {
@@ -127,7 +127,7 @@ const testJobApplication = () => {
 
     const options = {
       hostname: 'localhost',
-      port: 4000,
+      port: 5000,
       path: '/api/careers',
       method: 'POST',
       headers: {
@@ -189,7 +189,7 @@ const testValidation = () => {
 
     const options = {
       hostname: 'localhost',
-      port: 4000,
+      port: 5000,
       path: '/api/contact',
       method: 'POST',
       headers: {
@@ -266,7 +266,7 @@ const testValidation = () => {
     if (allPassed) {
       console.log('🎉 Email System is Fully Operational!\n');
       console.log('Next Steps:');
-      console.log('1. ✅ Backend server is running on port 4000');
+      console.log('1. ✅ Backend server is running on port 5000');
       console.log('2. ⏭️  Start React: npm start');
       console.log('3. 🧪 Test forms in browser:');
       console.log('   - Contact Form: http://localhost:3000/contact');
