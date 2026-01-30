@@ -23,7 +23,7 @@ console.log(`CAREERS_EMAIL: ${process.env.CAREERS_EMAIL}`);
 console.log('\n=== Test 1: Sending Contact Form Email ===\n');
 
 const contactFormData = {
-  fullName: 'Test User',
+  name: 'Test User',
   email: 'testuser@example.com',
   phone: '+1-555-123-4567',
   company: 'Test Company',
@@ -31,10 +31,7 @@ const contactFormData = {
   message: 'This is a test message from the contact form validation system.'
 };
 
-const postData = JSON.stringify({
-  type: 'contact',
-  data: contactFormData
-});
+const postData = JSON.stringify(contactFormData);
 
 const options = {
   //hostname: 'localhost', 
@@ -67,31 +64,28 @@ const req = http.request(options, (res) => {
       
       // Test job application
       const jobFormData = {
-        fullName: 'Job Applicant',
+        name: 'Job Applicant',
         email: 'applicant@example.com',
         phone: '+1-555-987-6543',
-        position: 'Senior Developer',
+        jobTitle: 'Senior Developer',
         experience: '5',
         resume: 'base64_encoded_resume_data',
         coverLetter: 'Cover letter text'
       };
-      
-      const jobPostData = JSON.stringify({
-        type: 'careers',
-        data: jobFormData
-      });
-      
+
+      const jobPostData = JSON.stringify(jobFormData);
+
       const jobOptions = {
-        hostname: 'localhost',
+        hostname: '127.0.0.1',
         port: 5000,
-        path: '/api/email/send',
+        path: '/api/careers',
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(jobPostData)
         }
       };
-      
+
       const jobReq = http.request(jobOptions, (jobRes) => {
         let jobData = '';
         
