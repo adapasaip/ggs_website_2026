@@ -1,17 +1,27 @@
+console.log("CAREERS_EMAIL:", process.env.CAREERS_EMAIL);
+console.log("CAREERS_PASSWORD length:", process.env.CAREERS_PASSWORD?.length);
+// Debug: Log email credentials (do not log actual password)
+console.log("CONTACT_EMAIL:", process.env.CONTACT_EMAIL);
+console.log("CONTACT_PASSWORD length:", process.env.CONTACT_PASSWORD?.length);
 const nodemailer = require('nodemailer');
 
 /**
  * Create email transporter for a specific email account
  */
 const createTransporter = (email, password) => {
+  console.log("createTransporter user:", email);
+  console.log("createTransporter pass length:", password?.length);
+  console.log("createTransporter pass preview:", JSON.stringify(password?.slice(0, 4)));
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.office365.com',
-    port: parseInt(process.env.SMTP_PORT) || 587,
-    secure: process.env.SMTP_SECURE === 'true' ? true : false,
-    auth: {
-      user: email,
-      pass: password,
-    },
+    host: process.env.SMTP_HOST || "smtp.office365.com",
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: false,
+    requireTLS: true,
+    auth: { user: email, pass: password },
+
+    // 🔎 Debug
+    logger: true,
+    debug: true,
   });
 };
 

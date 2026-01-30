@@ -12,7 +12,7 @@ console.log('Test 1: Checking server health...');
 
 const healthCheck = async () => {
   return new Promise((resolve) => {
-    const req = http.get('http://localhost:5000/health', (res) => {
+    const req = http.get('http://localhost:5000/api/health', (res) => {
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => {
@@ -41,22 +41,19 @@ const sendContactEmail = async () => {
   console.log('Test 2: Sending contact form email...');
   
   const postData = JSON.stringify({
-    type: "contact",
-    data: {
-      fullName: "Test User",
-      email: "testuser@example.com",
-      phone: "+1-555-123-4567",
-      company: "Test Company",
-      subject: "Test Contact Form",
-      message: "This is a test message from the email system verification."
-    }
+    name: "Test User",
+    email: "testuser@example.com",
+    phone: "+1-555-123-4567",
+    company: "Test Company",
+    subject: "Test Contact Form",
+    message: "This is a test message from the email system verification."
   });
 
   return new Promise((resolve) => {
     const options = {
       hostname: 'localhost',
       port: 5000,
-      path: '/api/email/send',
+      path: '/api/contact',
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -96,23 +93,20 @@ const sendJobEmail = async () => {
   console.log('Test 3: Sending job application email...');
 
   const postData = JSON.stringify({
-    type: "careers",
-    data: {
-      fullName: "Job Applicant",
-      email: "applicant@example.com",
-      phone: "+1-555-987-6543",
-      jobTitle: "Senior Developer",
-      experience: "5",
-      resume: "Test resume content",
-      coverLetter: "Test cover letter"
-    }
+    name: "Job Applicant",
+    email: "applicant@example.com",
+    phone: "+1-555-987-6543",
+    jobTitle: "Senior Developer",
+    experience: "5",
+    resume: "Test resume content",
+    coverLetter: "Test cover letter"
   });
 
   return new Promise((resolve) => {
     const options = {
       hostname: 'localhost',
       port: 5000,
-      path: '/api/email/send',
+      path: '/api/careers',
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -9,9 +9,14 @@ const EMAIL_ENDPOINTS = {
   contact: 'websales@gagellan.com'
 };
 
+
 // API endpoint for sending emails (your backend server)
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:4000';
-const SEND_EMAIL_ENDPOINT = '/api/email/send';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const ENDPOINT_MAP = {
+  sales: '/api/contact',
+  contact: '/api/contact',
+  careers: '/api/careers',
+};
 
 /**
  * Send email via backend SMTP service
@@ -21,25 +26,44 @@ const SEND_EMAIL_ENDPOINT = '/api/email/send';
  */
 export const sendEmail = async (emailType, formData) => {
   const recipientEmail = EMAIL_ENDPOINTS[emailType];
-  
-  if (!recipientEmail) {
+  const endpoint = ENDPOINT_MAP[emailType];
+
+  if (!recipientEmail || !endpoint) {
     throw new Error(`Invalid email type: ${emailType}`);
   }
 
   try {
-    // Send to backend API
-    const response = await fetch(`${API_BASE_URL}${SEND_EMAIL_ENDPOINT}`, {
+    // Prepare payload for each endpoint
+    let payload;
+    if (endpoint === '/api/contact') {
+      payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        subject: formData.subject,
+        message: formData.message,
+      };
+    } else if (endpoint === '/api/careers') {
+      // Careers form expects multipart/form-data, so this should be handled in the form, not here
+      // Here, we assume JSON for fallback/testing only
+      payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        jobTitle: formData.jobTitle,
+        experience: formData.experience,
+        resume: formData.resume,
+        coverLetter: formData.coverLetter,
+      };
+    }
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        emailType,
-        recipientEmail,
-        formData,
-        senderEmail: formData.email,
-        senderName: formData.name
-      })
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
@@ -47,7 +71,7 @@ export const sendEmail = async (emailType, formData) => {
     }
 
     const result = await response.json();
-    
+
     if (!result.success) {
       throw new Error(result.error || 'Failed to send email');
     }
@@ -55,7 +79,7 @@ export const sendEmail = async (emailType, formData) => {
     return {
       success: true,
       message: `Email sent successfully to ${recipientEmail}`,
-      data: result
+      data: result,
     };
   } catch (error) {
     console.error('Email sending error:', error);

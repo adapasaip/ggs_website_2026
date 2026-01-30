@@ -28,10 +28,11 @@ app.use((req, res, next) => {
 // Middleware
 app.use(cors({
   origin: [
-    'http://localhost:3000',
-    'http://localhost:4001',
-    'http://localhost:4000',
-    'https://gagellan.com',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://localhost:5000',
+  'http://127.0.0.1:5000',
+  'https://gagellan.com',
   ],
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type'],
@@ -79,7 +80,16 @@ app.get('/', (req, res) => {
  */
 app.post('/api/careers', upload.single('attachment'), async (req, res, next) => {
   try {
-    const { name, email, phone, jobTitle, experience, resume, coverLetter } = req.body;
+    // Accept both direct and nested payloads for compatibility
+    let data = req.body;
+    if (req.body.formData) {
+      try {
+        data = typeof req.body.formData === 'string' ? JSON.parse(req.body.formData) : req.body.formData;
+      } catch (e) {
+        return res.status(400).json({ success: false, message: 'Invalid formData format' });
+      }
+    }
+    const { name, email, phone, jobTitle, experience, resume, coverLetter } = data;
     const file = req.file;
 
     if (!name || !email || !phone || !jobTitle || !experience || !resume) {
@@ -124,7 +134,16 @@ app.post('/api/careers', upload.single('attachment'), async (req, res, next) => 
  */
 app.post('/api/contact', async (req, res, next) => {
   try {
-    const { name, email, phone, company, subject, message } = req.body;
+    // Accept both direct and nested payloads for compatibility
+    let data = req.body;
+    if (req.body.formData) {
+      try {
+        data = typeof req.body.formData === 'string' ? JSON.parse(req.body.formData) : req.body.formData;
+      } catch (e) {
+        return res.status(400).json({ success: false, message: 'Invalid formData format' });
+      }
+    }
+    const { name, email, phone, company, subject, message } = data;
 
     if (!name || !email || !subject || !message) {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
@@ -154,9 +173,11 @@ app.post('/api/contact', async (req, res, next) => {
     console.log(`[${new Date().toISOString()}] Attempting to send contact email...`);
     console.log(`📧 From: ${process.env.CONTACT_EMAIL}`);
     console.log(`📧 To:   ${process.env.CONTACT_EMAIL}`);
+    console.log('DEBUG: About to call sendContactEmail');
 
     const result = await sendContactEmail(formData);
 
+    console.log('DEBUG: sendContactEmail resolved');
     console.log(`✅ Email sent! Message ID: ${result?.messageId}`);
     return res.json({ success: true, message: 'Message sent successfully.' });
   } catch (err) {
