@@ -445,9 +445,19 @@ const HomePageModern = () => {
             <div className="hidden lg:block relative w-full h-auto" style={{minHeight: '500px'}}>
               <FloatingElement delay={0} distance={30}>
                 <div className="absolute top-8 left-0 backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 sm:p-8 w-64 sm:w-80 text-white shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105">
-                  <div className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">
-                    We Make <i>IT</i> Work for You
-                  </div>
+                 <div className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">
+  We Make{" "}
+  <span className="inline-block bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent italic font-bold px-1">
+  IT
+</span>
+
+
+  Work for You
+</div>
+
+
+
+
                   <p className="text-cyan-100 text-xs sm:text-sm leading-relaxed">
                     Our customized IT solutions & delivery model help expedite
                     IT management & organizational integration for you
@@ -610,9 +620,7 @@ const HomePageModern = () => {
                   </span>
                 </h2>
                 <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-700 leading-relaxed">
-                  Transform your educational institutions and banking operations
-                  with intelligent, secure, and scalable solutions designed for
-                  modern enterprises.
+                  Power your enterprise with intelligent, secure, and scalable digital solutions that optimize supply chain operations, enhance banking performance, and accelerate digital transformation.
                 </p>
               </div>
 
@@ -623,11 +631,10 @@ const HomePageModern = () => {
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base md:text-lg font-bold text-gray-900 mb-1">
-                      E-Learning Solutions
+                      Supply Chain Management
                     </h3>
                     <p className="text-xs sm:text-sm md:text-base text-gray-700">
-                      Strengthen security, compliance, and educational outcomes
-                      for institutions
+                     Real-time tracking and monitoring of inventory, shipments, and supplier performance across the entire supply chain.
                     </p>
                   </div>
                 </div>
@@ -668,13 +675,10 @@ const HomePageModern = () => {
               <FloatingElement delay={0} distance={30}>
                 <div className="absolute top-6 right-0 backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 sm:p-8 w-64 sm:w-80 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 z-30">
                   <div className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3 text-gray-900">
-                    E-Learning Digital Transformation
+                    Supply Chain Management
                   </div>
                   <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">
-                    Strengthen security, compliance assessments. Education is
-                    evolving around E-learning to inspire students & teachers.
-                    Achieve flexibility, enhance security, and drive school
-                    efficiencies
+                    Our Supply Chain Management solutions optimize the entire supply chain from procurement through delivery. We help organizations enhance visibility, reduce costs, improve efficiency, and strengthen supplier relationships across complex, multi-tier supply networks.
                   </p>
                 </div>
               </FloatingElement>
