@@ -9,7 +9,7 @@ import mailGif from '../assets/email.gif';
 import phoneGif from '../assets/telephone.gif';
 import chatGif from '../assets/live-chat.gif';
 import buildingGif from '../assets/building.gif';
-import rocketGif from '../assets/rocket.gif';
+import rocketGif from '../assets/rocket.gif'; 
 import talentGif from '../assets/talent.gif';
 import performanceGif from '../assets/performance.gif';
 import businessHoursGif from '../assets/24-hour-service.gif';
@@ -21,7 +21,7 @@ const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
+    phone: '',  
     subject: '',
     message: ''
   });
