@@ -13,11 +13,11 @@ const __dirname = dirname(__filename);
 const filePath = path.join(__dirname, '../data/CookiesData.json');
 
 const SIXTY_SECONDS = 60; // timeSpent is in seconds, not milliseconds
-//const ONE_DAY = 24 * 60 * 60 * 1000;
-const ONE_DAY = 0; //test mode
+const ONE_DAY = 24 * 60 * 60 * 1000;
+//const ONE_DAY = 0; //test mode
 
-cron.schedule('* * * * *', async () => { //test mode
-//cron.schedule('0 * * * *', async () => {
+//cron.schedule('* * * * *', async () => { //test mode
+cron.schedule('0 * * * *', async () => {
   if (!fs.existsSync(filePath)) return;
 
   const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
