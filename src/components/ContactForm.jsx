@@ -35,6 +35,9 @@ const ContactForm = () => {
       return;
     }
 
+    // Log form data to console
+    console.log('Contact Form Submitted:', formData);
+
     // Save form data to JSON
     saveFormDataToJSON('contact', formData);
 

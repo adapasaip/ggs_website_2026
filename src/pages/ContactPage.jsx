@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Send, CheckCircle, Clock, Globe, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle, Clock, Globe, ArrowRight, AlertCircle } from 'lucide-react';
 import SEOHelmet from '../components/SEOHelmet';
 import { seoConfig } from '../config/seoConfig';
 import PageBanner from '../components/PageBanner';
@@ -14,6 +14,7 @@ import talentGif from '../assets/talent.gif';
 import performanceGif from '../assets/performance.gif';
 import businessHoursGif from '../assets/24-hour-service.gif';
 import globalPresenceGif from '../assets/global-solution.gif';
+import { saveFormDataToJSON } from '../utils/formStorage';
 
 const ContactPage = () => {
   const pageSEO = seoConfig.pages.contact;
@@ -25,6 +26,8 @@ const ContactPage = () => {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -32,14 +35,75 @@ const ContactPage = () => {
       ...prev,
       [name]: value
     }));
+    // Clear error for this field when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-    setTimeout(() => setSubmitted(false), 5000);
+    setErrors({});
+    setIsLoading(true);
+
+    // Validation
+    const newErrors = {};
+    if (!formData.name.trim()) newErrors.name = 'Full name is required';
+    if (!formData.email.trim()) newErrors.email = 'Email is required';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Invalid email format';
+    if (!formData.subject.trim()) newErrors.subject = 'Subject is required';
+    if (!formData.message.trim()) newErrors.message = 'Message is required';
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      setIsLoading(false);
+      return;
+    }
+
+    // Log form data to console
+    console.log('Contact Form Submitted:', formData);
+
+    // Save form data to localStorage
+    saveFormDataToJSON('contact', formData);
+
+    try {
+      // Send to backend API
+      const response = await fetch(
+        `${process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000'}/api/contact`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        // Show success message and reset form
+        setSubmitted(true);
+        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+
+        // Reset success message after 5 seconds
+        setTimeout(() => setSubmitted(false), 5000);
+      } else {
+        setErrors({
+          submit: result.message || 'Failed to send message. Please try again.',
+        });
+      }
+    } catch (error) {
+      console.error('Error sending contact form:', error);
+      setErrors({
+        submit: 'Error sending message. Please try again later.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const contactMethods = [
@@ -168,6 +232,16 @@ const ContactPage = () => {
                   </div>
                 )}
 
+                {errors.submit && (
+                  <div className="mb-8 p-4 sm:p-6 bg-red-50 border-2 border-red-200 rounded-xl flex items-start gap-3">
+                    <AlertCircle className="text-red-600 flex-shrink-0 mt-1" size={24} />
+                    <div>
+                      <p className="font-semibold text-red-800">Error</p>
+                      <p className="text-red-700 text-sm">{errors.submit}</p>
+                    </div>
+                  </div>
+                )}
+
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="group">
@@ -177,10 +251,12 @@ const ContactPage = () => {
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        required
-                        className="w-full px-5 py-3 border-2 border-cyan-200 bg-white/80 text-cyan-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-cyan-700/40 hover:border-cyan-300"
+                        className={`w-full px-5 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-cyan-700/40 hover:border-cyan-300 bg-white/80 text-cyan-900 ${
+                          errors.name ? 'border-red-500 bg-red-50' : 'border-cyan-200'
+                        }`}
                         placeholder="Your name"
                       />
+                      {errors.name && <p className="text-red-600 text-xs mt-1">{errors.name}</p>}
                     </div>
 
                     <div className="group">
@@ -190,10 +266,12 @@ const ContactPage = () => {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        required
-                        className="w-full px-5 py-3 border-2 border-cyan-200 bg-white/80 text-cyan-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-cyan-700/40 hover:border-cyan-300"
+                        className={`w-full px-5 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-cyan-700/40 hover:border-cyan-300 bg-white/80 text-cyan-900 ${
+                          errors.email ? 'border-red-500 bg-red-50' : 'border-cyan-200'
+                        }`}
                         placeholder="your@email.com"
                       />
+                      {errors.email && <p className="text-red-600 text-xs mt-1">{errors.email}</p>}
                     </div>
                   </div>
 
@@ -205,9 +283,12 @@ const ContactPage = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-5 py-3 border-2 border-cyan-200 bg-white/80 text-cyan-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-cyan-700/40 hover:border-cyan-300"
+                        className={`w-full px-5 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-cyan-700/40 hover:border-cyan-300 bg-white/80 text-cyan-900 ${
+                          errors.phone ? 'border-red-500 bg-red-50' : 'border-cyan-200'
+                        }`}
                         placeholder="+1 (555) 000-0000"
                       />
+                      {errors.phone && <p className="text-red-600 text-xs mt-1">{errors.phone}</p>}
                     </div>
 
                     <div className="group">
@@ -217,10 +298,12 @@ const ContactPage = () => {
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        required
-                        className="w-full px-5 py-3 border-2 border-cyan-200 bg-white/80 text-black rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-black/40 hover:border-cyan-300"
+                        className={`w-full px-5 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all placeholder:text-black/40 hover:border-cyan-300 bg-white/80 text-black ${
+                          errors.subject ? 'border-red-500 bg-red-50' : 'border-cyan-200'
+                        }`}
                         placeholder="How can we help?"
                       />
+                      {errors.subject && <p className="text-red-600 text-xs mt-1">{errors.subject}</p>}
                     </div>
                   </div>
 
@@ -230,18 +313,34 @@ const ContactPage = () => {
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
-                      required
                       rows="6"
-                      className="w-full px-5 py-3 border-2 border-cyan-200 bg-white text-black rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all resize-none placeholder:text-black/40 hover:border-cyan-300"
+                      className={`w-full px-5 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all resize-none placeholder:text-black/40 hover:border-cyan-300 ${
+                        errors.message ? 'border-red-500 bg-red-50' : 'border-cyan-200 bg-white'
+                      } text-black`}
                       placeholder="Tell us about your project..."
                     ></textarea>
+                    {errors.message && <p className="text-red-600 text-xs mt-1">{errors.message}</p>}
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full group bg-cyan-400 hover:bg-cyan-500 text-white font-bold py-4 rounded-full hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3 text-base sm:text-lg uppercase"
+                    disabled={isLoading}
+                    className={`w-full group font-bold py-4 rounded-full hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3 text-base sm:text-lg uppercase ${
+                      isLoading 
+                        ? 'bg-gray-400 cursor-not-allowed' 
+                        : 'bg-cyan-400 hover:bg-cyan-500 text-white'
+                    }`}
                   >
-                    Send Message <Send size={20} className="group-hover:translate-x-1 transition-transform" />
+                    {isLoading ? (
+                      <>
+                        <span className="animate-spin inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full"></span>
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message <Send size={20} className="group-hover:translate-x-1 transition-transform" />
+                      </>
+                    )}
                   </button>
                 </form>
               </div>
