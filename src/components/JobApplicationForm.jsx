@@ -75,12 +75,12 @@ const JobApplicationForm = ({ jobTitle = 'Application' }) => {
       if (file) {
         formDataToSend.append('attachment', file);
       }
-      const BACKEND_URL = 'http://127.0.0.1:5000';
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
       console.log('Submitting to:', `${BACKEND_URL}/api/careers`);
 
       // Send to backend API
       const response = await fetch(
-        `${'http://127.0.0.1:5000'}/api/careers`,
+        `${BACKEND_URL}/api/careers`,
         {
           method: 'POST',
           body: formDataToSend,
