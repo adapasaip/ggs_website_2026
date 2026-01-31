@@ -7,7 +7,7 @@ const dotenv = require('dotenv');
 // ✅ Load .env explicitly from /server/.env (adjust if your structure differs)
 dotenv.config({ path: path.join(__dirname, '.env') });
 
-const { sendCareersEmail, sendContactEmail } = require('./emailService'); 
+const { sendCareersEmail, sendContactEmail } = require('./server/emailService'); 
 // If your file is actually at ./server/emailService, then use:
 // const { sendCareersEmail, sendContactEmail } = require('./server/emailService');
 
