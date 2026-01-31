@@ -39,14 +39,15 @@
     "webpack-dev-server": "^4.15.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "server": "node server.js",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "start:frontend": "cross-env SKIP_PREFLIGHT_CHECK=true GENERATE_SOURCEMAP=false NODE_OPTIONS=--no-deprecation react-scripts start react-scripts start",
-    "start:backend": "node server/server.js"
-  },
+  "start": "react-scripts start",
+  "build": "react-scripts build",
+  "test": "react-scripts test",
+  "eject": "react-scripts eject",
+
+  "start:frontend": "cross-env SKIP_PREFLIGHT_CHECK=true GENERATE_SOURCEMAP=false NODE_OPTIONS=--no-deprecation react-scripts start",
+  "start:backend": "node server/server.js",
+  "start:all": "node start-all.js"
+},
   "eslintConfig": {
     "extends": [
       "react-app"

@@ -1,42 +1,43 @@
 #!/usr/bin/env node
 
-const { spawn } = require('child_process');
-const path = require('path');
+const { spawn } = require("child_process");
+const path = require("path");
 
-console.log('🚀 Starting Gagellan Services...\n');
+console.log("🚀 Starting Gagellan Services...\n");
 
-// Start Backend
-console.log('📡 Starting Backend Server (port 5000)...');
-const backend = spawn('node', ['server.js'], {
-  cwd: path.join(__dirname),
-  stdio: 'inherit',
-  shell: true,
+const rootDir = __dirname;
+const backendEntry = path.join(rootDir, "server", "server.js");
+
+// Start Backend (port 5000)
+console.log("📡 Starting Backend Server (port 5000)...");
+const backend = spawn(process.execPath, [backendEntry], {
+  cwd: rootDir,
+  stdio: "inherit",
+  shell: false, // IMPORTANT: prevents path/escaping issues
+  env: {
+    ...process.env,
+    PORT: "5000"
+  }
 });
 
-// Wait 2 seconds for backend to start, then start frontend
-setTimeout(() => {
-  console.log('\n📱 Starting Frontend Server (port 3000)...');
-  const frontend = spawn('npm', ['start'], {
-    cwd: path.join(__dirname),
-    stdio: 'inherit',
-    shell: true,
-    env: {
-      ...process.env,
-      PORT: '3000',
-    },
-  });
-
-  frontend.on('close', (code) => {
-    console.log(`Frontend exited with code ${code}`);
-  });
-}, 2000);
-
-backend.on('close', (code) => {
-  console.log(`Backend exited with code ${code}`);
+// Start Frontend (port 3000)
+console.log("\n📱 Starting Frontend Server (port 3000)...");
+const frontend = spawn("npm", ["start"], {
+  cwd: rootDir,
+  stdio: "inherit",
+  shell: true, // npm on Windows works best with shell:true
+  env: {
+    ...process.env,
+    PORT: "3000"
+  }
 });
 
-process.on('SIGINT', () => {
-  console.log('\n\nShutting down services...');
-  backend.kill();
+backend.on("close", (code) => console.log(`Backend exited with code ${code}`));
+frontend.on("close", (code) => console.log(`Frontend exited with code ${code}`));
+
+process.on("SIGINT", () => {
+  console.log("\n\nShutting down services...");
+  try { backend.kill("SIGINT"); } catch {}
+  try { frontend.kill("SIGINT"); } catch {}
   process.exit(0);
 });

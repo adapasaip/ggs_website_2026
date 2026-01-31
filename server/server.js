@@ -7,9 +7,7 @@ const dotenv = require('dotenv');
 // ✅ Load .env explicitly from /server/.env (adjust if your structure differs)
 dotenv.config({ path: path.join(__dirname, '.env') });
 
-const { sendCareersEmail, sendContactEmail } = require('./server/emailService'); 
-// If your file is actually at ./server/emailService, then use:
-// const { sendCareersEmail, sendContactEmail } = require('./server/emailService');
+const { sendCareersEmail, sendContactEmail } = require('./emailService');
 
 const app = express();
 
@@ -79,6 +77,9 @@ app.get('/', (req, res) => {
  * POST /api/careers (multipart/form-data)
  */
 app.post('/api/careers', upload.single('attachment'), async (req, res, next) => {
+  console.log('🔥 /api/careers HIT');
+  console.log('BODY:', req.body);
+  console.log('FILE:', req.file);
   try {
     // Accept both direct and nested payloads for compatibility
     let data = req.body;
