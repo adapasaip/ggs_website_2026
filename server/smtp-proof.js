@@ -1,5 +1,7 @@
-require("dotenv").config();
-const nodemailer = require("nodemailer");
+
+import dotenv from 'dotenv';
+import nodemailer from 'nodemailer';
+dotenv.config();
 
 (async () => {
   console.log("SMTP_HOST:", process.env.SMTP_HOST);

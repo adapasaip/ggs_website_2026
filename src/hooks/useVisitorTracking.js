@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { visitorTracking } from '../utils/visitorTracking';
+import { visitorTracking } from '../utils/visitorTracking.js';
 
 /**
  * useVisitorTracking Hook
@@ -11,9 +11,22 @@ import { visitorTracking } from '../utils/visitorTracking';
 const useVisitorTracking = () => {
   const location = useLocation();
   const pageStartTimeRef = useRef(Date.now());
-  const trackingIntervalRef = useRef(null);
+  const currentPageNameRef = useRef('');
+  const currentPageUrlRef = useRef('');
 
-  // Track time spent on current page every 30 seconds
+  // Send page time when leaving a page
+  const sendPageTimeSpent = useCallback(() => {
+    if (currentPageNameRef.current) {
+      const timeSpentSeconds = Math.floor((Date.now() - pageStartTimeRef.current) / 1000);
+      visitorTracking.logPageTimeSpent(
+        currentPageNameRef.current,
+        currentPageUrlRef.current,
+        timeSpentSeconds
+      );
+    }
+  }, []);
+
+  // Track time spent on current page - send time when leaving
   useEffect(() => {
     if (!visitorTracking.hasAnalyticsConsent()) {
       return;
@@ -22,25 +35,38 @@ const useVisitorTracking = () => {
     // Reset page timer on route change
     pageStartTimeRef.current = Date.now();
 
-    // Set up interval to track time spent
-    trackingIntervalRef.current = setInterval(() => {
-      const timeSpentSeconds = Math.floor((Date.now() - pageStartTimeRef.current) / 1000);
-      if (timeSpentSeconds > 0) {
-        visitorTracking.updateTimeSpent(timeSpentSeconds);
-      }
-    }, 30000); // Update every 30 seconds
-
+    // Send accumulated time when leaving this page
     return () => {
-      if (trackingIntervalRef.current) {
-        clearInterval(trackingIntervalRef.current);
-      }
+      sendPageTimeSpent();
     };
-  }, [location.pathname]);
+  }, [location.pathname, sendPageTimeSpent]);
 
   // Log page visit when route changes
   useEffect(() => {
     if (visitorTracking.hasAnalyticsConsent()) {
-      const pageName = location.pathname === '/' ? 'Home' : location.pathname.replace(/\//g, ' ').trim();
+      // Map URL paths to product page names
+      const pathToPageMap = {
+        '/': 'Home',
+        '/cloud-solutions': 'Cloud Solutions',
+        '/data-management': 'Data Management & Analytics',
+        '/artificial-intelligence': 'Artificial Intelligence & ML',
+        '/blockchain': 'Blockchain Solutions',
+        '/cybersecurity': 'Cybersecurity & Compliance',
+        '/infrastructure': 'Infrastructure Management',
+        // Product detail pages
+        '/products/cloud-solutions': 'Cloud Solutions',
+        '/products/data-management': 'Data Management & Analytics',
+        '/products/ai-ml': 'Artificial Intelligence & ML',
+        '/products/blockchain': 'Blockchain Solutions',
+        '/products/cybersecurity': 'Cybersecurity & Compliance',
+        '/products/infrastructure': 'Infrastructure Management',
+        '/products/erp': 'ERP Solutions',
+        '/products/business-intelligence': 'Business Intelligence',
+      };
+      
+      const pageName = pathToPageMap[location.pathname] || location.pathname.replace(/\//g, ' ').trim();
+      currentPageNameRef.current = pageName;
+      currentPageUrlRef.current = location.pathname;
       visitorTracking.logPageVisit(pageName, location.pathname);
     }
   }, [location]);
@@ -90,10 +116,6 @@ const useVisitorTracking = () => {
     return visitorTracking.getConsentStatus();
   }, []);
 
-  // Get session ID
-  const getSessionId = useCallback(() => {
-    return visitorTracking.getSessionId();
-  }, []);
 
   // Withdraw consent
   const withdrawConsent = useCallback(() => {
@@ -107,7 +129,6 @@ const useVisitorTracking = () => {
     updateTimeSpent: visitorTracking.updateTimeSpent,
     getTrackingData,
     getConsentStatus,
-    getSessionId,
     withdrawConsent,
     hasAnalyticsConsent: visitorTracking.hasAnalyticsConsent(),
   };

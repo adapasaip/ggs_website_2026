@@ -1,13 +1,22 @@
-const express = require('express');
-const cors = require('cors');
-const multer = require('multer');
-const path = require('path');
-const dotenv = require('dotenv');
+
+import express from 'express';
+import cors from 'cors';
+import multer from 'multer';
+import path from 'path';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 // ✅ Load .env explicitly from /server/.env (adjust if your structure differs)
 dotenv.config({ path: path.join(__dirname, '.env') });
 
-const { sendCareersEmail, sendContactEmail } = require('./emailService');
+import { sendCareersEmail, sendContactEmail } from './emailService.js';
+import trackingRoute from './routes/tracking.js';
+import unsubscribeRoute from './routes/unsubscribe.js';
+import './cleanup/promoScheduler.js';
 
 const app = express();
 
@@ -18,6 +27,7 @@ process.on('uncaughtException', (err) => {
 process.on('unhandledRejection', (err) => {
   console.error('🔥 unhandledRejection:', err);
 });
+
 app.use((req, res, next) => {
   console.log('➡️', req.method, req.url);
   next();
@@ -26,11 +36,11 @@ app.use((req, res, next) => {
 // Middleware
 app.use(cors({
   origin: [
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  'http://localhost:5000',
-  'http://127.0.0.1:5000',
-  'https://gagellan.com',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:5000',
+    'http://127.0.0.1:5000',
+    'https://gagellan.aigagellan.com',
   ],
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type'],
@@ -55,6 +65,9 @@ const upload = multer({
   },
 });
 
+app.use('/api', trackingRoute);
+app.use('/api', unsubscribeRoute);
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'Server is running' });
@@ -69,6 +82,9 @@ app.get('/', (req, res) => {
       health: 'GET /api/health',
       contact: 'POST /api/contact',
       careers: 'POST /api/careers',
+
+      tracking: 'varies (see /routes/tracking.js)',
+      unsubscribe: 'GET /api/unsubscribe?email=... (see /routes/unsubscribe.js)',
     },
   });
 });
@@ -80,16 +96,20 @@ app.post('/api/careers', upload.single('attachment'), async (req, res, next) => 
   console.log('🔥 /api/careers HIT');
   console.log('BODY:', req.body);
   console.log('FILE:', req.file);
+
   try {
     // Accept both direct and nested payloads for compatibility
     let data = req.body;
     if (req.body.formData) {
       try {
-        data = typeof req.body.formData === 'string' ? JSON.parse(req.body.formData) : req.body.formData;
+        data = typeof req.body.formData === 'string'
+          ? JSON.parse(req.body.formData)
+          : req.body.formData;
       } catch (e) {
         return res.status(400).json({ success: false, message: 'Invalid formData format' });
       }
     }
+
     const { name, email, phone, jobTitle, experience, resume, coverLetter } = data;
     const file = req.file;
 
@@ -139,11 +159,14 @@ app.post('/api/contact', async (req, res, next) => {
     let data = req.body;
     if (req.body.formData) {
       try {
-        data = typeof req.body.formData === 'string' ? JSON.parse(req.body.formData) : req.body.formData;
+        data = typeof req.body.formData === 'string'
+          ? JSON.parse(req.body.formData)
+          : req.body.formData;
       } catch (e) {
         return res.status(400).json({ success: false, message: 'Invalid formData format' });
       }
     }
+
     const { name, email, phone, company, subject, message } = data;
 
     if (!name || !email || !subject || !message) {
@@ -203,7 +226,7 @@ app.use((err, req, res, next) => {
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log("🧠 Node PID:", process.pid);
+  console.log('🧠 Node PID:', process.pid);
   console.log(`✅ Server is running on port ${PORT}`);
   console.log(`📧 Careers Email: ${process.env.CAREERS_EMAIL}`);
   console.log(`💼 Contact Email: ${process.env.CONTACT_EMAIL}`);

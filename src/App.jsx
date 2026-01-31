@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { use } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { usePageTracker } from './tracking/pageTracker';
 import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from './context/ThemeContext';
 import { HeaderNew, Footer, Chatbot, CookieConsent } from './components';
@@ -111,6 +112,10 @@ import RegulatoryReportingCasePage from './pages/CaseStudies/RegulatoryReporting
 
 // App Content Component - Uses hooks that require Router context
 const AppContent = () => {
+  // Initialize page tracking
+  usePageTracker((page) => {
+    console.log('Visited:', page);
+  }); 
   // Initialize visitor tracking
   useVisitorTracking();
   
@@ -210,6 +215,7 @@ const AppContent = () => {
             <Route path="/products/ai-smartgate" element={<AISmartGateDetailPage />} />
             <Route path="/products/bikanelite-wms" element={<BikaneliteWMSDetailPage />} />
             <Route path="/products/medical-match" element={<MedicalMatchDetailPage />} />
+
             {/* Product Solutions Detail Routes */}
             <Route path="/products/cloud-solutions" element={<CloudSolutionsDetailPage />} />
             <Route path="/products/data-management" element={<DataManagementDetailPage />} />

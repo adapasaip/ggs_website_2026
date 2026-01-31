@@ -1,4 +1,5 @@
 import Cookies from 'js-cookie';
+import { getVisitorId } from '../tracking/visitorId.js';
 
 /**
  * Visitor Tracking Utility
@@ -6,19 +7,6 @@ import Cookies from 'js-cookie';
  * Tracks: searches, page visits, time spent, service interests
  * All data is anonymized with session IDs only
  */
-
-// Generate or retrieve anonymized session ID
-const getSessionId = () => {
-  let sessionId = Cookies.get('gagellan_session_id');
-  
-  if (!sessionId) {
-    // Generate unique session ID (not tied to personal data)
-    sessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
-    Cookies.set('gagellan_session_id', sessionId, { expires: 1 }); // Expires in 1 day
-  }
-  
-  return sessionId;
-};
 
 // Check if user has given consent for analytics
 const hasAnalyticsConsent = () => {
@@ -53,7 +41,7 @@ const initializeTrackingData = () => {
   
   if (!trackingData) {
     trackingData = {
-      sessionId: getSessionId(),
+      visitorId: getVisitorId(),
       startTime: new Date().toISOString(),
       searches: [],
       pageVisits: [],
@@ -205,6 +193,36 @@ const logIndustryInterest = (industryName, industryId) => {
   return true;
 };
 
+// Send page-specific time update to backend
+const logPageTimeSpent = (pageName, pageUrl, timeSpentSeconds) => {
+  if (!hasAnalyticsConsent() || !pageName) {
+    return false;
+  }
+  
+  const payload = {
+    visitor_id: getVisitorId(),
+    eventType: 'page_time_spent',
+    eventData: {
+      pageName,
+      pageUrl,
+      timeSpent: timeSpentSeconds,
+      timestamp: new Date().toISOString(),
+    },
+    userAgent: navigator.userAgent,
+    timestamp: new Date().toISOString(),
+    timeSpent: timeSpentSeconds,
+  };
+  
+  // Send to backend
+  fetch('http://localhost:5000/api/track', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).catch(error => console.error('Failed to log page time to backend:', error));
+  
+  return true;
+};
+
 // Track time spent on page
 const updateTimeSpent = (seconds) => {
   if (!hasAnalyticsConsent()) {
@@ -219,15 +237,14 @@ const updateTimeSpent = (seconds) => {
   return true;
 };
 
-// Send data to backend (optional - implement based on your backend)
+// Send data to backend
 const logToBackend = (eventType, eventData) => {
-  // This is optional - only if you have a backend endpoint
-  // Example implementation:
-  /*
-  const trackingData = initializeTrackingData();
+  if (!hasAnalyticsConsent()) {
+    return false;
+  }
   
   const payload = {
-    sessionId: trackingData.sessionId,
+    visitor_id: getVisitorId(),
     eventType,
     eventData,
     userAgent: navigator.userAgent,
@@ -235,12 +252,13 @@ const logToBackend = (eventType, eventData) => {
   };
   
   // Send to your backend
-  fetch('/api/analytics/log', {
+  fetch('http://localhost:5000/api/track', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   }).catch(error => console.error('Failed to log to backend:', error));
-  */
+  
+  return true;
 };
 
 // Export all tracking data (for debugging/testing)
@@ -276,7 +294,7 @@ const withdrawConsent = () => {
 };
 
 export const visitorTracking = {
-  getSessionId,
+  getVisitorId,
   hasAnalyticsConsent,
   getConsentStatus,
   getTrackingData,
@@ -287,6 +305,7 @@ export const visitorTracking = {
   logServiceInterest,
   logIndustryInterest,
   updateTimeSpent,
+  logPageTimeSpent,
   exportTrackingData,
   clearTrackingData,
   withdrawConsent,
