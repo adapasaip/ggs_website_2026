@@ -3,7 +3,7 @@ import PageBanner from '../components/PageBanner';
 import saiImage from '../assets/managemant&techteam/sai.jpeg';
 import charithasriImage from '../assets/managemant&techteam/charithasri.jpeg';
 import harshitaImage from '../assets/managemant&techteam/harshitha.jpeg';
-
+import kavanImage from '../assets/managemant&techteam/kavan.jpeg';
 const TechTeamPage = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [selectedMember, setSelectedMember] = useState(null);
@@ -58,6 +58,7 @@ const TechTeamPage = () => {
       name: 'Kavan Hiteshbhai',
       title: 'Full Stack Development Engineer',
       initials: 'KH',
+      image: kavanImage,
       bio: (
         <>
 <p>

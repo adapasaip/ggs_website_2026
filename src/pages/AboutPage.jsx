@@ -263,7 +263,7 @@ const AboutPage = () => {
             <Link to="/contact" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-cyan-400 text-white font-bold rounded-full hover:shadow-2xl hover:scale-105 transition-all uppercase text-sm whitespace-nowrap">
               Get Started <ArrowRight size={18} />
             </Link>
-            <Link to="/products" className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-cyan-400 text-cyan-400 font-bold rounded-full hover:bg-cyan-50 transition-all uppercase text-sm whitespace-nowrap">
+            <Link to="/products?tab=solutions" className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-cyan-400 text-cyan-400 font-bold rounded-full hover:bg-cyan-50 transition-all uppercase text-sm whitespace-nowrap">
               Explore Solutions <ArrowRight size={18} />
             </Link>
           </div>
