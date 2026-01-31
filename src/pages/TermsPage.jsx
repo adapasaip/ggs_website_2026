@@ -55,11 +55,12 @@ const TermsPage = () => {
   ];
 
   const legalMetrics = [
-    { metric: '100%', label: 'Terms Compliance' },
-    { metric: '24/7', label: 'Support Available' },
-    { metric: 'GDPR', label: 'Compliant' },
-    { metric: '2024', label: 'Last Updated' }
-  ];
+  { metric: '100%', label: 'Terms Compliance' },
+  { metric: '24/7', label: 'Support Available' },
+  { metric: 'GDPR', label: 'Compliant' },
+  { metric: new Date().getFullYear(), label: 'Last Updated' }
+];
+
 
   return (
     <>
@@ -164,7 +165,7 @@ const TermsPage = () => {
                 </p>
                 <div className="space-y-3">
                   <p className="text-lg text-black/80"><span className="font-semibold">Email:</span> sales@gagellan.com</p>
-                  <p className="text-lg text-black/80"><span className="font-semibold">Phone:</span> +91-40-48501533 | +91-7093125624</p>
+                  <p className="text-lg text-black/80"><span className="font-semibold">Phone:</span>  +91-7093125624</p>
                 </div>
               </div>
 

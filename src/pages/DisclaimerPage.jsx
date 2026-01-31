@@ -55,7 +55,7 @@ const DisclaimerPage = () => {
     { metric: '100%', label: 'Data Confidentiality' },
     { metric: 'Zero', label: 'Commercial Sales' },
     { metric: '24/7', label: 'Data Protection' },
-    { metric: 'ISO 27001', label: 'Certified' }
+    
   ];
 
   return (
@@ -112,7 +112,7 @@ const DisclaimerPage = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-3 gap-6 justify-items-center">
               {disclaimerMetrics.map((item, idx) => (
                 <div key={idx} className="text-center bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-white/30 shadow-xl hover:bg-white/20 hover:shadow-2xl transition-all">
                   <p className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-cyan-700 mb-3">
@@ -164,7 +164,7 @@ const DisclaimerPage = () => {
                 </p>
                 <div className="space-y-3">
                   <p className="text-lg text-black/80"><span className="font-semibold">Email:</span> sales@gagellan.com</p>
-                  <p className="text-lg text-black/80"><span className="font-semibold">Phone:</span> +91-40-48501533 | +91-7093125624</p>
+                  <p className="text-lg text-black/80"><span className="font-semibold">Phone:</span>  +91-7093125624</p>
                   <p className="text-lg text-black/80"><span className="font-semibold">Website:</span> www.gagellan.com</p>
                 </div>
               </div>
