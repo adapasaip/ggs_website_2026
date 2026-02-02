@@ -3,7 +3,9 @@ console.log("CAREERS_PASSWORD length:", process.env.CAREERS_PASSWORD?.length);
 // Debug: Log email credentials (do not log actual password)
 console.log("CONTACT_EMAIL:", process.env.CONTACT_EMAIL);
 console.log("CONTACT_PASSWORD length:", process.env.CONTACT_PASSWORD?.length);
-import nodemailer from 'nodemailer';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const nodemailer = require('nodemailer');
 
 /**
  * Create email transporter for a specific email account
