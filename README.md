@@ -2,7 +2,7 @@
 
 A modern, production-ready React.js website for Gagellan IT Solutions company. This project recreates the Gagellan website with enhanced design, professional UI/UX, and comprehensive features.
 
-## 🚀 Features
+##  Features
 
 ### Pages Included
 - **Home Page**: Hero section, services showcase, statistics, testimonials, case studies
@@ -15,13 +15,13 @@ A modern, production-ready React.js website for Gagellan IT Solutions company. T
 - **Legal Pages**: Privacy Policy and Terms of Use
 
 ### Design Features
-- ✨ Modern, responsive design with Tailwind CSS
-- 🎨 Professional color scheme and typography
-- 📱 Mobile-first responsive layout
-- ⚡ Smooth animations and transitions
-- 🎯 Optimized for performance
-- ♿ Accessible UI components
-- 🔍 SEO-friendly structure
+-  Modern, responsive design with Tailwind CSS
+-  Professional color scheme and typography
+-  Mobile-first responsive layout
+-  Smooth animations and transitions
+-  Optimized for performance
+-  Accessible UI components
+-  SEO-friendly structure
 
 ### Technologies Used
 - **React 18**: Modern UI library
@@ -32,7 +32,7 @@ A modern, production-ready React.js website for Gagellan IT Solutions company. T
 - **Framer Motion**: Animation library
 - **React Helmet**: SEO meta tag management
 
-## 📦 Installation
+##  Installation
 
 ### Prerequisites
 - Node.js (v14 or higher)
@@ -57,7 +57,7 @@ npm start
 
 The application will open at `http://localhost:3000`
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```
 gagellan-website/

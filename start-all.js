@@ -9,7 +9,7 @@ import { dirname } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-console.log("🚀 Starting Gagellan Services...\n");
+console.log(" Starting Gagellan Services...\n");
 
 const rootDir = __dirname;
 const backendEntry = path.join(rootDir, "server", "server.js");
@@ -27,7 +27,7 @@ const backend = spawn(process.execPath, [backendEntry], {
 });
 
 // Start Frontend (port 3000)
-console.log("\n📱 Starting Frontend Server (port 3000)...");
+console.log("\n Starting Frontend Server (port 3000)...");
 const frontend = spawn("npm", ["start"], {
   cwd: rootDir,
   stdio: "inherit",
